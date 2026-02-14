@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Surprise for You 💌</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Pacifico&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background Elements -->
+    <div class="background-hearts"></div>
+
+    <!-- Audio (Optional Music) -->
+    <audio id="bg-music" loop>
+        <source src="assets/music.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Main Container -->
+    <div class="container">
+
+        <!-- Screen 1: Password -->
+        <div id="screen-password" class="screen active">
+            <div class="card glass">
+                <h1 class="title">Private Access 💌</h1>
+                <p class="subtitle">Enter the secret code to unlock my heart.</p>
+                <div class="input-group">
+                    <input type="password" id="password-input" placeholder="Two special dates..." autocomplete="off">
+                    <button id="btn-unlock" class="btn-primary">Unlock</button>
+                </div>
+                <p id="hint-text" class="hint">Hint: Two special dates in chronological order...</p>
+            </div>
+        </div>
+
+        <!-- Screen 2: Cuteness Scanner -->
+        <div id="screen-scanner" class="screen hidden">
+            <div class="card glass scanner-ui">
+                <h2 class="scanner-title">Target Locked: Nidhi ❤️</h2>
+                <div class="scanner-anim">
+                    <div class="scan-line"></div>
+                    <img src="assets/nidhi.jpg" alt="Scanning Nidhi..." class="scan-icon"
+                        onerror="this.parentElement.innerHTML='<div style=\'display:flex;align-items:center;justify-content:center;height:100%;text-align:center;padding:10px;font-size:12px;color:#ff4d6d\'>Save image as<br>assets/nidhi.jpg</div>'">
+                </div>
+                <div class="loading-bar-container">
+                    <div class="loading-bar" id="scanner-bar"></div>
+                </div>
+                <h3 id="scanner-status">Scanning cuteness levels...</h3>
+                <h1 id="scanner-result" class="result-text hidden">OMG!!! Too much cuteness 🫠<br>System Overload!</h1>
+                <button id="btn-continue" class="btn-primary hidden">Continue</button>
+            </div>
+        </div>
+
+        <!-- Screen 3: Love Question -->
+        <div id="screen-love" class="screen hidden">
+            <div class="card glass">
+                <h1 class="big-question">Do you love me?</h1>
+                <div class="buttons-container">
+                    <button id="btn-yes" class="btn-primary btn-lg">YES ❤️</button>
+                    <button id="btn-no" class="btn-secondary btn-lg">NO 😒</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Screen 4: Confession -->
+        <div id="screen-confession" class="screen hidden">
+            <div class="card glass confession-card">
+                <h1 class="title">I knew it, darling 🤭</h1>
+                <p class="confession-text">
+                    You are the best thing that ever happened to me. Every moment with you is magic.
+                    Here is a little reminder of us...
+                </p>
+                <p class="footer-msg">Forever & Always ✨</p>
+                <button id="btn-memories" class="btn-primary" style="margin-top: 20px;">Next ➝</button>
+            </div>
+        </div>
+
+        <!-- Screen 5: Memories -->
+        <div id="screen-memories" class="screen hidden">
+            <div class="memories-container">
+                <h1 class="title">gorgeoUS🧿🤌🏻✨</h1>
+
+
+                <div class="memory-gallery">
+                    <div class="memory-card">
+                        <img src="assets/memory_1.jpg" alt="Memory 1"
+                            onerror="this.parentElement.innerText = 'Add memory_1.jpg'">
+                    </div>
+                    <!-- Add more cards as needed -->
+                </div>
+
+                <button id="btn-surprise" class="btn-secondary">One More Thing... 🤭</button>
+
+            </div>
+
+        </div>
+
+
+        <!-- Screen 6: Surprise -->
+        <div id="screen-surprise" class="screen hidden">
+            <div class="card glass">
+                <h1 class="title">Cutesttt...!!!!😆</h1>
+                <div class="surprise-container">
+                    <img src="assets/funny.jpg" alt="Funny Memory" class="menace-img"
+                        onerror="this.parentElement.innerHTML='<div style=\'padding:40px;border:2px dashed #ff4d6d;border-radius:15px;color:#ff4d6d\'>Save funny/menace photo as<br>assets/funny.jpg</div>'">
+                </div>
+
+                <button id="btn-final" class="btn-primary" style="margin-top: 20px; border-radius: 50px;">Finish
+                    💖</button>
+            </div>
+        </div>
+
+        <!-- Screen 7: Valentine -->
+        <div id="screen-valentine" class="screen hidden">
+            <div class="card glass">
+                <h1 id="valentine-question-title" class="title" style="font-size: 2.5rem;">One question… <br>who is your
+                    Valentine? 🤭💌</h1>
+
+                <div id="valentine-interaction">
+                    <input type="text" id="valentine-input" placeholder="Type name..." autocomplete="off">
+                    <div class="buttons-container" style="margin-top: 20px;">
+                        <button id="btn-submit-valentine" class="btn-primary">Submit ❤️</button>
+
+                    </div>
+                </div>
+
+                <h1 id="valentine-feedback" class="title hidden" style="margin-top: 30px; font-size: 2rem;"></h1>
+                <div id="valentine-heart" class="hidden"
+                    style="font-size: 4rem; margin-top: 20px; animation: heartbeat 1.5s infinite;">💖</div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- Canvas for Confetti -->
+    <canvas id="confetti-canvas"></canvas>
+
+    <!-- Lightbox -->
+    <div id="lightbox">
+        <span id="lightbox-close">&times;</span>
+        <img id="lightbox-img" src="" alt="Enlarged Memory">
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
